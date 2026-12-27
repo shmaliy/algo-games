@@ -1,0 +1,106 @@
+{
+  "app": {
+    "title": "Gry algorytmiczne",
+    "tagline": "To ty wykonujesz algorytm, a gra tylko sprawdza. Jedna mechanika i drabina poziomów — od trzylatka do seniora."
+  },
+  "lang": {
+    "label": "Język"
+  },
+  "who": {
+    "title": "Kto gra?",
+    "lead": "Od odpowiedzi zależy sposób podania i pierwszy poziom. Wszystkie poziomy i tak są otwarte.",
+    "change": "Kto gra",
+    "back": "Wstecz"
+  },
+  "tracks": {
+    "kids": {
+      "name": "Maluch",
+      "age": "3–6 lat"
+    },
+    "school": {
+      "name": "Uczeń",
+      "age": "7–14 lat"
+    },
+    "student": {
+      "name": "Student lub olimpijczyk",
+      "age": "11+"
+    },
+    "senior": {
+      "name": "Rekrutacja i seniorzy",
+      "age": "18+"
+    }
+  },
+  "bands": {
+    "3-6": "3–6 lat",
+    "7-10": "7–10 lat",
+    "10-14": "10–14 lat",
+    "student": "Studenci",
+    "interview": "Rozmowa rekrutacyjna",
+    "senior": "Senior"
+  },
+  "topics": {
+    "all": "Wszystkie tematy",
+    "sorting": "Sortowanie",
+    "search": "Wyszukiwanie",
+    "graphs": "Grafy",
+    "ds": "Struktury danych",
+    "dp": "Programowanie dynamiczne",
+    "complexity": "Złożoność"
+  },
+  "catalog": {
+    "filters": "Filtry",
+    "age": "Wiek",
+    "topic": "Temat",
+    "ageAll": "Dowolny",
+    "empty": "Dla tych filtrów nie ma jeszcze gier.",
+    "levelUnit": {
+      "one": "poziom",
+      "few": "poziomy",
+      "many": "poziomów",
+      "other": "poziomu"
+    },
+    "from": "od 3 lat do seniora"
+  },
+  "games": {
+    "scales": {
+      "title": "Waga",
+      "pitch": "Woreczki o nieznanej wadze można tylko kłaść parami na wagę. Ile ważeń trzeba, żeby znać odpowiedź na pewno?"
+    },
+    "doors": {
+      "title": "Drzwi",
+      "pitch": "Za jednymi z drzwi jest nagroda, a prowadzący podpowiada tylko «w lewo» albo «w prawo». Ile pytań trzeba, żeby znaleźć ją na pewno?"
+    },
+    "maze": {
+      "title": "Labirynt",
+      "pitch": "Trawa kosztuje 1, bagno 5, przez ściany nie przejdziesz. Jak znaleźć najtańszą drogę do marchewki, nie odkrywając zbędnych pól?"
+    }
+  },
+  "map": {
+    "recommended": "Zacznij tutaj",
+    "allOpen": "Wszystkie poziomy są otwarte: możesz zacząć od dowolnego.",
+    "back": "Wszystkie gry"
+  },
+  "level": {
+    "back": "Poziomy",
+    "undo": "Cofnij ruch",
+    "restart": "Od nowa",
+    "target": "cel",
+    "outOfMoves": "Limit wyczerpany: zostaje tylko odpowiedź albo „Od nowa”."
+  },
+  "debrief": {
+    "perfect": "Idealnie",
+    "solved": "Rozwiązane",
+    "idea": "Co tu działa",
+    "proof": "Dlaczego szybciej się nie da",
+    "pseudo": "Pseudokod",
+    "complexity": "Złożoność",
+    "refs": "Do poczytania",
+    "again": "Nowa partia",
+    "next": "Następny poziom",
+    "toMap": "Do poziomów",
+    "optimum": "optimum"
+  },
+  "stars": {
+    "label": "Gwiazdki: {n} z 3"
+  }
+}

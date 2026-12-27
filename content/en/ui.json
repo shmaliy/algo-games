@@ -1,0 +1,104 @@
+{
+  "app": {
+    "title": "Algorithmic games",
+    "tagline": "You run the algorithm yourself; the game only checks. One mechanic, a ladder of levels — from age three to senior engineer."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "who": {
+    "title": "Who is playing?",
+    "lead": "This sets the presentation and the first level. Every level stays open anyway.",
+    "change": "Who is playing",
+    "back": "Back"
+  },
+  "tracks": {
+    "kids": {
+      "name": "Little one",
+      "age": "ages 3–6"
+    },
+    "school": {
+      "name": "Schoolkid",
+      "age": "ages 7–14"
+    },
+    "student": {
+      "name": "Student or olympiad",
+      "age": "11+"
+    },
+    "senior": {
+      "name": "Interviews and seniors",
+      "age": "18+"
+    }
+  },
+  "bands": {
+    "3-6": "Ages 3–6",
+    "7-10": "Ages 7–10",
+    "10-14": "Ages 10–14",
+    "student": "Students",
+    "interview": "Interview",
+    "senior": "Senior"
+  },
+  "topics": {
+    "all": "All topics",
+    "sorting": "Sorting",
+    "search": "Search",
+    "graphs": "Graphs",
+    "ds": "Data structures",
+    "dp": "Dynamic programming",
+    "complexity": "Complexity"
+  },
+  "catalog": {
+    "filters": "Filters",
+    "age": "Age",
+    "topic": "Topic",
+    "ageAll": "Any",
+    "empty": "No games match these filters yet.",
+    "levelUnit": {
+      "one": "level",
+      "other": "levels"
+    },
+    "from": "from age 3 to senior"
+  },
+  "games": {
+    "scales": {
+      "title": "Scales",
+      "pitch": "Bags of unknown weight can only be put on the scales two at a time. How many weighings does it take to know the answer for sure?"
+    },
+    "doors": {
+      "title": "Doors",
+      "pitch": "A prize is behind one of the doors, and the host only says “left” or “right”. How many questions does it take to find it for sure?"
+    },
+    "maze": {
+      "title": "Maze",
+      "pitch": "Grass costs 1, swamp 5, and walls are walls. How do you find the cheapest path to the carrot without opening extra cells?"
+    }
+  },
+  "map": {
+    "recommended": "Start here",
+    "allOpen": "Every level is open: start wherever you like.",
+    "back": "All games"
+  },
+  "level": {
+    "back": "Levels",
+    "undo": "Undo move",
+    "restart": "Restart",
+    "target": "target",
+    "outOfMoves": "Out of moves: only the answer or “Restart” is left."
+  },
+  "debrief": {
+    "perfect": "Perfect",
+    "solved": "Solved",
+    "idea": "What is at work here",
+    "proof": "Why it can’t be faster",
+    "pseudo": "Pseudocode",
+    "complexity": "Complexity",
+    "refs": "Further reading",
+    "again": "New game",
+    "next": "Next level",
+    "toMap": "Back to levels",
+    "optimum": "optimum"
+  },
+  "stars": {
+    "label": "{n} of 3 stars"
+  }
+}

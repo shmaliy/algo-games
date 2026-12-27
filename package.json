@@ -1,0 +1,18 @@
+{
+  "name": "algo-games",
+  "description": "Browser games where you execute the algorithm yourself against an adversary that plays the worst case",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "test": "npm -w @games/core run test",
+    "typecheck": "npm -w @games/core run typecheck && npm -w @games/web run check",
+    "dev": "npm -w @games/web run dev",
+    "build": "npm -w @games/web run build",
+    "preview": "npm -w @games/web run preview"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "unit": {
+    "one": "weighing",
+    "other": "weighings"
+  },
+  "item": "Bag",
+  "kg": "kg",
+  "letters": "ABCDEFGH",
+  "labels": {
+    "scene": "Scales",
+    "items": "Bags",
+    "answer": "Answer",
+    "order": "lighter → heavier",
+    "max": "max",
+    "min": "min",
+    "art": "Scales with bags"
+  },
+  "stage": {
+    "put": "Put two bags on the scales",
+    "second": "Now pick the second bag",
+    "result": "{a} is heavier than {b}",
+    "answerSort": "Tap from lightest to heaviest: {k} of {n}",
+    "answerMax": "Which bag is the heaviest?",
+    "answerMaxmin1": "Which bag is the heaviest?",
+    "answerMaxmin2": "And which is the lightest?",
+    "answerSecond": "Which bag is the second heaviest?",
+    "answerMedian": "Which bag is the middle one by weight?",
+    "ready": "Done — check it",
+    "right": "Correct! Here are the real weights",
+    "counter": "The weights could also have been these"
+  },
+  "actions": {
+    "answer": "I know the answer",
+    "check": "Check",
+    "more": "Weigh some more",
+    "back": "Back to weighing"
+  },
+  "adversaryNote": "The scales are sly: the weights are not fixed in advance but chosen as you play, to make it as hard as possible. Luck won’t help — the answer has to be proven by weighings.",
+  "log": "Weighing log",
+  "logEmpty": "Nothing yet",
+  "known": "What is known",
+  "variants": "Possible orders",
+  "answers": "Possible answers",
+  "verdict": {
+    "wrong": "The weighings don’t prove this answer yet. Under the bags are weights that agree with every weighing, yet give a different answer.",
+    "wrongFixed": "Look at the real weights: they give a different answer.",
+    "lucky": "The answer is right, but the weighings don’t prove it — a lucky guess. A guessed answer earns one star.",
+    "perfect": "Proven in {k} {unit}. It can’t be done faster.",
+    "over": "Proven, but in {k} {unit}. It can be done in {opt}."
+  },
+  "voice": {
+    "start": "Put two bags on the scales. Which one is heavier?",
+    "answer": "Now line the bags up: from light to heavy.",
+    "answerMax": "Show the heaviest bag.",
+    "win": "Hooray! You did it!",
+    "wrong": "Look how heavy they really are. Shall we try again?"
+  },
+  "refs": "D. Knuth, The Art of Computer Programming, vol. 3, § 5.3.1 “Minimum-Comparison Sorting”",
+  "levels": {
+    "sort3": {
+      "title": "Three bags",
+      "goal": "Line the bags up from lightest to heaviest.",
+      "idea": "Comparison sorting",
+      "short": "Every weighing answers one question: which is heavier? Every sorting algorithm works the same way — it compares pairs.",
+      "proof": "Three bags can be ordered in 3! = 6 ways. One weighing splits the possibilities in two, and 2² = 4 < 6, so two weighings are not enough in the worst case, while three are.",
+      "pseudo": "compare(A, B); compare(B, C)\nif the order is still unclear: compare(A, C)",
+      "complexity": "⌈log₂ n!⌉ comparisons in the worst case; 3 for n = 3"
+    },
+    "max5": {
+      "title": "The heaviest",
+      "goal": "Find the heaviest of five bags.",
+      "idea": "Finding the maximum",
+      "short": "Keep the winner on the scales and compare it with the next bag. Every weighing knocks out one candidate, so n bags take n − 1.",
+      "proof": "Fewer is impossible: every bag except the heaviest must lose at least once, and one weighing produces exactly one loser. So at least n − 1 = 4 weighings are needed.",
+      "pseudo": "best ← 1\nfor i from 2 to n:\n    if weight[i] > weight[best]: best ← i\nreturn best",
+      "complexity": "n − 1 comparisons, Θ(n)"
+    },
+    "sort4": {
+      "title": "Four in order",
+      "goal": "Put four bags in order of weight.",
+      "idea": "The sorting lower bound and binary insertion",
+      "short": "There are 4! = 24 orders. A weighing at best halves the possibilities, and 2⁴ = 16 < 24 — four weighings are too few. Five are enough.",
+      "proof": "The adversary scales answer so that the larger part of the possibilities remains. After k weighings at least 24 / 2ᵏ orders remain, and the answer is known only when one is left. Hence k ≥ ⌈log₂ 24⌉ = 5. Five are reached by weighing two pairs, comparing their winners and binary-inserting the remaining bag into a chain of two.",
+      "pseudo": "order pairs (a < b), (c < d)          // 2\nif b < d: swap the pairs             // 3 → c < d < b, a < b\ninsert a into chain c < d            // 2, binary search",
+      "complexity": "⌈log₂ n!⌉ ≈ n·log₂ n − 1.44·n comparisons"
+    },
+    "maxmin6": {
+      "title": "Champion and underdog",
+      "goal": "Find the heaviest and the lightest of six bags.",
+      "idea": "Maximum and minimum together",
+      "short": "Separately it would take 5 + 4 = 9. The trick: weigh three pairs, then compare the winners for the maximum and the losers for the minimum.",
+      "proof": "A candidate for maximum has never lost; a candidate for minimum has never won. At the start every bag carries both labels, 2n in total; at the end 2 must remain. Weighing two untouched bags removes two labels; against a sly adversary any other weighing removes one. There are at most n/2 untouched pairs, hence ⌈3n/2⌉ − 2 = 7.",
+      "pseudo": "split into pairs, weigh each          // n/2\nmax ← maximum of the winners         // n/2 − 1\nmin ← minimum of the losers          // n/2 − 1",
+      "complexity": "⌈3n/2⌉ − 2 comparisons"
+    },
+    "second8": {
+      "title": "Silver medal",
+      "goal": "Find the second heaviest of eight bags.",
+      "idea": "Knockout tournament",
+      "short": "A knockout tournament finds the champion in 7 weighings. The second heaviest lost only to the champion — look for it among the bags the champion beat directly.",
+      "proof": "The adversary gives every bag points: the winner takes the loser’s points, and whoever has more points wins. Then one win at most doubles the champion’s points, so to collect all 8 it must beat at least ⌈log₂ 8⌉ = 3 bags in person. All of them except the second must also lose to someone else: (n − 1) + (⌈log₂ n⌉ − 1) = 9.",
+      "pseudo": "knockout tournament → champion        // n − 1\ncandidates ← bags it beat directly   // ⌈log₂ n⌉\nsecond ← maximum of the candidates    // ⌈log₂ n⌉ − 1",
+      "complexity": "n + ⌈log₂ n⌉ − 2 comparisons (Kislitsyn, 1964)"
+    },
+    "sort5": {
+      "title": "Five in seven",
+      "goal": "Sort five bags. A classic from Knuth.",
+      "idea": "Ford–Johnson sorting",
+      "short": "5! = 120 orders, and 2⁶ = 64 < 120, so fewer than seven weighings is impossible. Merge insertion does it in seven.",
+      "proof": "The adversary keeps the larger half of the possibilities, so no strategy gets by with six: 120 / 2⁶ > 1. Seven are reached like this: two pairs (2), their winners (1) — a chain of three plus a ‘tail’; the fifth bag binary-inserted into the chain of three (2); the smaller of the second pair into the part of the chain below its partner, at most three elements (2).",
+      "pseudo": "order pairs (a < b), (c < d)           // 2\nif b < d: swap the pairs              // 3 → c < d < b, a < b\ninsert e into chain c < d < b         // 2\ninsert a into the part below b        // 2",
+      "complexity": "Ford–Johnson uses exactly ⌈log₂ n!⌉ comparisons for n ≤ 11"
+    },
+    "median5": {
+      "title": "Middle of five",
+      "goal": "Find the middle bag by weight: two are lighter, two are heavier.",
+      "idea": "Selecting the k-th element",
+      "short": "A full sort would take 7 weighings, but you don’t need the whole order. Discard any bag that already has three heavier ones above it: it can’t be the middle.",
+      "proof": "The median is proven only when each of the other four is known to be lighter or heavier than it. The engine checks the lower bound of 6 by exhaustive search: over every state of knowledge the weighings can produce, no strategy proves the median in 5 against a sly adversary.",
+      "pseudo": "order pairs (a < b), (c < d)          // 2\nif c < a: swap the pairs             // 3 → three above a, drop a\na ← e; order (a < b)                  // 4\nif c < a: swap the pairs             // 5 → drop a again\nmedian ← min(b, c)                    // 6",
+      "complexity": "6 comparisons; in general the k-th element takes O(n) — the median-of-medians algorithm",
+      "refs": "D. Knuth, The Art of Computer Programming, vol. 3, § 5.3.3 “Minimum-Comparison Selection”"
+    }
+  }
+}

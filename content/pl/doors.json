@@ -1,0 +1,197 @@
+{
+  "unit": {
+    "one": "krok",
+    "few": "kroki",
+    "many": "kroków",
+    "other": "kroki"
+  },
+  "art": "Rząd drzwi, za jednymi nagroda",
+  "door": "Drzwi",
+  "card": "Karta",
+  "labels": {
+    "scene": "Plansza",
+    "doors": "Drzwi",
+    "numbers": "Liczby od 1 do 100",
+    "cards": "Karty",
+    "parcels": "Paczki",
+    "path": "Ścieżka",
+    "days": "Dni",
+    "capacity": "Ładowność",
+    "left": "Zostało możliwości",
+    "clean": "Bez kłamstwa",
+    "oneLie": "Z jednym kłamstwem",
+    "selected": "Wybrano"
+  },
+  "stage": {
+    "toy": "Otwórz dowolne drzwi",
+    "toyLess": "Pusto. Zabawka jest bardziej w lewo",
+    "toyMore": "Pusto. Zabawka jest bardziej w prawo",
+    "toyHit": "Znalazłeś!",
+    "number": "Pomyślałem liczbę od 1 do 100. Kliknij liczbę — to pytanie",
+    "numberLess": "Moja liczba jest mniejsza niż {v}",
+    "numberMore": "Moja liczba jest większa niż {v}",
+    "numberHit": "Tak, to {v}!",
+    "first": "Znajdź pierwszą kartę z liczbą co najmniej {x}",
+    "firstBelow": "Karta {i}: {v} — mniej niż {x}",
+    "firstAbove": "Karta {i}: {v} — co najmniej {x}",
+    "firstAnswer": "Która karta jest pierwsza z liczbą co najmniej {x}?",
+    "ship": "Paczki są ładowane po kolei, dni — {d}. Znajdź najmniejszą ładowność",
+    "shipFits": "Ładowność {c}: {k} dni — zdążymy",
+    "shipLate": "Ładowność {c}: {k} dni — nie zdążymy",
+    "shipHeavy": "Ładowność {c}: najcięższa paczka się nie mieści",
+    "shipAnswer": "Wybierz ładowność i kliknij «To minimum»",
+    "peak": "Ścieżka idzie w górę, potem w dół. Kliknij między drzwiami — poznasz zbocze",
+    "peakUp": "Za drzwiami {i} — pod górę",
+    "peakDown": "Za drzwiami {i} — w dół",
+    "peakAnswer": "Za którymi drzwiami jest szczyt?",
+    "liar": "Wybierz liczby i zapytaj: «Czy twoja liczba jest wśród nich?» Jedna odpowiedź może być kłamstwem",
+    "liarYes": "«Tak, wśród tych {k}»",
+    "liarNo": "«Nie, nie wśród tych {k}»",
+    "liarAnswer": "Jaką liczbę pomyślałem?",
+    "right": "Dobrze",
+    "counter": "Oto możliwość, której odpowiedzi nie wykluczały"
+  },
+  "actions": {
+    "answer": "Znam odpowiedź",
+    "more": "Jeszcze poszukam",
+    "back": "Wróć do szukania",
+    "none": "Nie ma takiej",
+    "try": "Sprawdź",
+    "minimum": "To minimum",
+    "ask": "Zapytaj",
+    "clear": "Wyczyść",
+    "invert": "Odwróć"
+  },
+  "truth": {
+    "first": "Pierwsza pasująca — karta {p}",
+    "firstNone": "Nie ma pasujących kart",
+    "ship": "Najmniejsza ładowność — {c}",
+    "peak": "Szczyt — za drzwiami {p}",
+    "liar": "Pomyślana liczba: {v}",
+    "number": "Pomyślana liczba: {v}"
+  },
+  "adversaryNote": "Prowadzący jest sprytny: nagroda nie jest ukryta z góry, tylko «przenosi się» tam, gdzie zostało więcej możliwości. Nie zgadniesz przed czasem — odpowiedź trzeba udowodnić.",
+  "verdict": {
+    "wrong": "Odpowiedzi jeszcze tego nie dowodziły. Oto możliwość, która też się z nimi zgadza.",
+    "wrongFixed": "Źle.",
+    "lucky": "Zgadłeś, ale sprawdzenia jeszcze tego nie dowodziły.",
+    "perfect": "Znalezione w {k} {unit}. Szybciej się nie da.",
+    "over": "Znalezione w {k} {unit}. Da się w {opt}."
+  },
+  "log": "Dziennik",
+  "logEmpty": "Na razie nic",
+  "logFmt": {
+    "less": "{v}: mniej",
+    "more": "{v}: więcej",
+    "hit": "{v}: tak",
+    "below": "nr {i} = {v} < {x}",
+    "above": "nr {i} = {v} ≥ {x}",
+    "fits": "{c} → {k} dni ✓",
+    "late": "{c} → {k} dni ✗",
+    "heavy": "{c} → nie mieści się",
+    "up": "{i}→{j} ↗",
+    "down": "{i}→{j} ↘",
+    "yes": "{k} liczb: tak",
+    "no": "{k} liczb: nie"
+  },
+  "voice": {
+    "start": "Gdzie schowała się zabawka? Otwórz drzwi!",
+    "less": "Tu pusto. Szukaj bardziej w lewo!",
+    "more": "Tu pusto. Szukaj bardziej w prawo!",
+    "win": "Znalazłeś! Brawo!"
+  },
+  "refs": "D. Knuth, «Sztuka programowania», t. 3, § 6.2.1 «Przeszukiwanie tablicy uporządkowanej»",
+  "levels": {
+    "toy8": {
+      "unit": {
+        "one": "drzwi",
+        "few": "drzwi",
+        "many": "drzwi",
+        "other": "drzwi"
+      },
+      "title": "Gdzie zabawka?",
+      "goal": "Znajdź zabawkę za jednymi z ośmiorga drzwi.",
+      "idea": "Odcinaj połowę",
+      "short": "Każde puste drzwi podpowiadają, po której stronie jest zabawka. Otwórz drzwi pośrodku — i połowa drzwi od razu odpada.",
+      "proof": "Z ośmiorga drzwi po środkowych zostaje najwyżej czworo, potem dwoje, potem jedne. Dlatego cztery otwarcia zawsze wystarczą.",
+      "pseudo": "dopóki zabawka nie znaleziona:\n  otwórz środkowe z pozostałych drzwi\n  odrzuć drzwi po drugiej stronie",
+      "complexity": "⌊log₂ n⌋ + 1 otwarć; dla 8 drzwi to 4"
+    },
+    "number100": {
+      "unit": {
+        "one": "pytanie",
+        "few": "pytania",
+        "many": "pytań",
+        "other": "pytania"
+      },
+      "title": "Zgadnij liczbę",
+      "goal": "Zgadnij liczbę od 1 do 100 w siedmiu pytaniach.",
+      "idea": "Wyszukiwanie binarne",
+      "short": "Podawaj środek tego, co zostało. Po każdej odpowiedzi możliwości jest o połowę mniej: 100, 50, 25, 12, 6, 3, 1.",
+      "proof": "Prowadzący-przeciwnik wybiera odpowiedź, po której zostaje więcej liczb, i mówi «tak» dopiero, gdy liczba jest jedna. Po k pytaniach zostaje co najmniej 100 / 2ᵏ liczb; 2⁶ = 64 < 100 — sześć pytań to za mało. Siedem wystarczy: 2⁷ = 128 ≥ 100.",
+      "pseudo": "lo ← 1; hi ← 100\ndopóki lo ≤ hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  odp ← zapytaj(mid)\n  jeśli «tak»: zwróć mid\n  jeśli «mniej»: hi ← mid − 1\n  w przeciwnym razie: lo ← mid + 1",
+      "complexity": "⌊log₂ n⌋ + 1 pytań, O(log n)"
+    },
+    "first15": {
+      "unit": {
+        "one": "karta",
+        "few": "karty",
+        "many": "kart",
+        "other": "karty"
+      },
+      "title": "Pierwsza nie mniejsza",
+      "goal": "Karty leżą rosnąco, liczby się powtarzają. Znajdź pierwszą z liczbą co najmniej zadaną.",
+      "idea": "lower_bound: szukamy granicy, nie liczby",
+      "short": "Na lewo od granicy wszystko jest mniejsze, na prawo — nie mniejsze. Odwróciłeś środkową kartę — wiesz, po której stronie jest granica. Powtórzenia nie przeszkadzają.",
+      "proof": "Granica może stać w 16 miejscach: przed każdą z 15 kart albo po wszystkich. Każda karta w najlepszym razie dzieli miejsca na pół; 2³ = 8 < 16, więc trzy karty to za mało, a cztery wystarczą.",
+      "pseudo": "lo ← 0; hi ← n            // granica w [lo, hi]\ndopóki lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  jeśli a[mid] < x: lo ← mid + 1\n  w przeciwnym razie: hi ← mid\nzwróć lo                   // n — brak takich",
+      "complexity": "⌈log₂(n + 1)⌉ porównań, O(log n)"
+    },
+    "ship10": {
+      "unit": {
+        "one": "sprawdzenie",
+        "few": "sprawdzenia",
+        "many": "sprawdzeń",
+        "other": "sprawdzenia"
+      },
+      "title": "Ciężarówka",
+      "goal": "Wyślij dziesięć paczek po kolei w cztery dni. Znajdź najmniejszą ładowność.",
+      "idea": "Wyszukiwanie binarne po odpowiedzi",
+      "short": "Im mocniejsza ciężarówka, tym mniej dni potrzeba: test «zdążymy?» jest monotoniczny. Odpowiedź szuka się więc dzieleniem na pół między najcięższą paczką a sumą wszystkich.",
+      "proof": "Odpowiedź leży między 10 (najcięższa paczka) a 55 (wszystko w jeden dzień) — to 46 możliwości. Sprawdzenie dzieli je na pół; 2⁵ = 32 < 46, więc pięć sprawdzeń w najgorszym razie to za mało, a sześć wystarczy.",
+      "pseudo": "lo ← max(w); hi ← sum(w)\ndopóki lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  jeśli dni(mid) ≤ D: hi ← mid\n  w przeciwnym razie: lo ← mid + 1\nzwróć lo",
+      "complexity": "O(n · log(sum − max)): każde sprawdzenie przechodzi wszystkie paczki"
+    },
+    "peak12": {
+      "unit": {
+        "one": "sprawdzenie",
+        "few": "sprawdzenia",
+        "many": "sprawdzeń",
+        "other": "sprawdzenia"
+      },
+      "title": "Szczyt",
+      "goal": "Ścieżka z dwunastu drzwi najpierw wznosi się, potem opada. Znajdź drzwi na szczycie.",
+      "idea": "Wyszukiwanie binarne bez sortowania",
+      "short": "Tablica nie jest posortowana, ale zbocze wskazuje stronę: za drzwiami pod górę — szczyt dalej w prawo, w dół — tutaj albo w lewo.",
+      "proof": "Szczytem mogą być dowolne z 12 drzwi. Sprawdzenie zbocza dzieli je na dwie części, przeciwnik zostawia większą. 2³ = 8 < 12 — trzy sprawdzenia to za mało, cztery wystarczą.",
+      "pseudo": "lo ← 0; hi ← n − 1\ndopóki lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  jeśli a[mid] < a[mid + 1]: lo ← mid + 1\n  w przeciwnym razie: hi ← mid\nzwróć lo",
+      "complexity": "⌈log₂ n⌉ porównań sąsiadów, O(log n)"
+    },
+    "liar100": {
+      "unit": {
+        "one": "pytanie",
+        "few": "pytania",
+        "many": "pytań",
+        "other": "pytania"
+      },
+      "title": "Prowadzący kłamie",
+      "goal": "Zgadnij liczbę od 1 do 100 w jedenastu pytaniach. Jedna odpowiedź może być kłamstwem.",
+      "idea": "Gra Ulama i granica Berlekampa",
+      "short": "Liczba, której przeczy jedna odpowiedź, jeszcze żyje; dwie — odpada. Licz objętość: żywa bez kłamstwa waży q + 1, z jednym kłamstwem — 1, gdzie q to liczba pozostałych pytań. Dziel objętość na pół.",
+      "proof": "Objętość przed pytaniem równa się sumie objętości po «tak» i po «nie», a przeciwnik wybiera większą. Na końcu objętość nie przekracza 1, więc na początku potrzeba 100 · (q + 1) ≤ 2^q. Dla q = 10 to 1100 > 1024 — dziesięć pytań to za mało; dla q = 11 — 1200 ≤ 2048, i jedenaście wystarczy (Pelc, 1987).",
+      "pseudo": "dopóki żywych liczb jest więcej niż jedna:\n  q ← pozostało pytań − 1\n  S ← liczby dzielące objętość na pół\n  odp ← zapytaj(«liczba w S?»)\n  +1 kłamstwo liczbom, którym odpowiedź przeczy\n  usuń liczby z dwiema fałszywymi odpowiedziami",
+      "complexity": "≈ log₂ n + log₂ log₂ n pytań przy jednym kłamstwie",
+      "refs": "E. Berlekamp, «Block coding with noiseless feedback», 1964; A. Pelc, «Solution of Ulam’s problem on searching with a lie», 1987"
+    }
+  }
+}

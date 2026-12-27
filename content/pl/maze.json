@@ -1,0 +1,164 @@
+{
+  "unit": {
+    "one": "pole",
+    "few": "pola",
+    "many": "pól",
+    "other": "pola"
+  },
+  "steps": {
+    "one": "krok",
+    "few": "kroki",
+    "many": "kroków",
+    "other": "kroki"
+  },
+  "stepsAt": {
+    "one": "krok",
+    "few": "kroki",
+    "many": "kroków",
+    "other": "kroki"
+  },
+  "art": "Plansza z pól, zając i marchewka",
+  "hare": "Zając",
+  "carrot": "Marchewka",
+  "kinds": {
+    "grass": "trawa",
+    "swamp": "bagno",
+    "wall": "ściana",
+    "portal": "teleport",
+    "fog": "mgła"
+  },
+  "labels": {
+    "scene": "Plansza",
+    "legend": "Pola",
+    "grass": "Trawa · 1",
+    "swamp": "Bagno · 5",
+    "wall": "Ściana",
+    "portal": "Teleport · 0",
+    "fog": "Mgła",
+    "queue": "Kolejka",
+    "deque": "Deque",
+    "empty": "Pusto",
+    "taken": "Zdjęte",
+    "waiting": "W kolejce",
+    "opened": "Odkryte",
+    "painted": "Pomalowane",
+    "mistakes": "Błędy",
+    "heuristic": "Heurystyka",
+    "dist": "odległość"
+  },
+  "stage": {
+    "walk": "Prowadź zająca do marchewki: dotykaj sąsiednich pól",
+    "walkWin": "Marchewka!",
+    "wave": "Pomaluj wszystkie pola {n} {w} od zająca",
+    "waveMiss": "Pole {c} nie jest {n} {w} od zająca",
+    "waveDone": "Marchewka jest {n} {w} od zająca",
+    "fog": "Odkrywaj pola obok odkrytych, aż znajdziesz najkrótszą drogę do marchewki",
+    "fogLonger": "Do marchewki jest droga: {k} {w}. A krótszej nie ma?",
+    "fogDone": "Najkrótsza droga — {k} {w}",
+    "queue": "Zdejmuj z kolejki pole o najmniejszej odległości",
+    "deque": "Teleport jest darmowy. Zdejmuj z deque pole o najmniejszej odległości",
+    "heur": "Wybierz heurystykę — oszacowanie odległości do marchewki",
+    "astar": "Zdejmuj pole o najmniejszym g + h",
+    "took": "Zdjęte {c}: odległość {d}",
+    "offQueue": "Nie to: w kolejce jest pole o odległości {d}",
+    "offAstar": "Nie to: jest pole z g + h = {f}",
+    "done": "Marchewka zdjęta: droga kosztuje {d}"
+  },
+  "heurs": {
+    "zero": {
+      "name": "h = 0",
+      "note": "Nic nie podpowiada — to Dijkstra"
+    },
+    "euclid": {
+      "name": "W linii prostej",
+      "note": "Odległość mierzona linijką"
+    },
+    "manhattan": {
+      "name": "Manhattan",
+      "note": "Kroki w poziomie i w pionie"
+    },
+    "greedy": {
+      "name": "3 × Manhattan",
+      "note": "Mocno ciągnie do marchewki"
+    }
+  },
+  "actions": {
+    "reheur": "Wybierz inną heurystykę"
+  },
+  "verdict": {
+    "perfect": "Gotowe: {k} {unit}. Lepiej się nie da.",
+    "over": "Gotowe: {k} {unit}. Minimum to {opt}.",
+    "wrongPath": "Droga kosztuje {c}, a najkrótsza — {b}. Heurystyka przeszacowała resztę i A* uwierzył jej za wcześnie."
+  },
+  "outOfMoves": "Limit wyczerpany: cofnij ruch albo zacznij od nowa.",
+  "voice": {
+    "start": "Pomóż zającowi dojść do marchewki!",
+    "win": "Hura! Marchewka!"
+  },
+  "refs": "T. Cormen i in., „Wprowadzenie do algorytmów”, rozdz. „Podstawowe algorytmy grafowe” i „Najkrótsze ścieżki z jednym źródłem”",
+  "levels": {
+    "carrot": {
+      "unit": {
+        "one": "krok",
+        "few": "kroki",
+        "many": "kroków",
+        "other": "kroki"
+      },
+      "title": "Zając i marchewka",
+      "goal": "Doprowadź zająca do marchewki.",
+      "idea": "Droga istnieje — można ją znaleźć",
+      "short": "Idź, dopóki jest dokąd. Ślepy zaułek — wróć do ostatniego rozwidlenia i spróbuj innego przejścia. Tak obchodzi się cały labirynt i marchewka na pewno się znajdzie.",
+      "proof": "Z pola można przejść tylko na sąsiednie. Jeśli obejdziesz wszystkie pola, do których da się dojść, marchewka będzie wśród nich — o ile droga do niej w ogóle istnieje. Najkrótsza droga ma tu 9 kroków.",
+      "pseudo": "idź(pole):\n  jeśli pole to marchewka: gotowe\n  oznacz pole\n  dla każdego sąsiedniego nieoznaczonego pola:\n    idź(sąsiednie)",
+      "complexity": "O(V + E): każde pole i każde przejście — po jednym razie"
+    },
+    "wave": {
+      "title": "Fala",
+      "goal": "Maluj pola po kolei: najpierw 1 krok od zająca, potem 2, 3… — aż fala dojdzie do marchewki. Bez błędów.",
+      "idea": "Przeszukiwanie wszerz (BFS)",
+      "short": "Pola k + 1 kroków od zająca to jeszcze niepomalowani sąsiedzi pól k kroków od niego. Fala rozchodzi się warstwami, a numer warstwy z marchewką to długość najkrótszej drogi.",
+      "proof": "Weźmy pole k + 1 kroków od zająca. Jego sąsiad na najkrótszej drodze jest o krok bliżej — leży w warstwie k i został pomalowany wcześniej. Każde pole dostaje więc swój numer, gdy tylko znana jest najkrótsza droga do niego. Mniej niż 15 malowań się nie da: 14 pól bliżej niż marchewka i sama marchewka.",
+      "pseudo": "dist[start] ← 0; kolejka ← [start]\ndopóki kolejka niepusta:\n  u ← zdejmij z początku\n  dla sąsiadów v pola u:\n    jeśli dist[v] nieustalone:\n      dist[v] ← dist[u] + 1\n      dodaj v na koniec",
+      "complexity": "O(V + E)",
+      "refs": "E. F. Moore, „The shortest path through a maze”, 1959"
+    },
+    "fog": {
+      "title": "Mgła",
+      "goal": "Znajdź najkrótszą drogę do marchewki, odkrywając najwyżej 24 pola.",
+      "idea": "BFS kontra DFS",
+      "short": "Przeszukiwanie w głąb biegnie jednym korytarzem do końca i może jako pierwszą znaleźć długą drogę. Przeszukiwanie wszerz odkrywa pola według odległości, więc pierwsza znaleziona droga do marchewki jest najkrótsza.",
+      "proof": "Dopóki nie są odkryte wszystkie pola bliżej niż marchewka, nie można mieć pewności: każde nieodkryte może prowadzić na skróty. BFS odkrywa dokładnie je — tu 22 — i marchewkę, razem 23. Jeśli wśród równie odległych marchewka trafi się ostatnia — 24.",
+      "pseudo": "kolejka ← [start]; odkryj start\ndopóki kolejka niepusta:\n  u ← zdejmij z początku\n  jeśli u to marchewka: gotowe\n  dla sąsiadów v pola u:\n    jeśli v nieodkryte:\n      odkryj v; dodaj v na koniec",
+      "complexity": "O(V + E); DFS ma tę samą złożoność, ale bez gwarancji najkrótszej drogi"
+    },
+    "swamp": {
+      "title": "Bagno",
+      "goal": "Trawa kosztuje 1, bagno 5. Zdejmuj pola z kolejki w takiej kolejności, w jakiej robi to algorytm Dijkstry.",
+      "idea": "Algorytm Dijkstry",
+      "short": "Z kolejki zawsze zdejmuje się pole o najmniejszej odległości. Jego odległość jest już ostateczna: objazd przez inne pola nie będzie krótszy, bo wagi są nieujemne.",
+      "proof": "Niech zdjęte zostało pole u z odległością d. Każda inna droga do u opuszcza zdjęte pola przez pole z kolejki o odległości co najmniej d i dalej tylko dodaje nieujemne wagi. Zatem d jest najkrótsza. Przy równych odległościach pasuje dowolne z najbliższych pól.",
+      "pseudo": "dist[start] ← 0\ndopóki kolejka niepusta:\n  u ← pole o najmniejszym dist\n  jeśli u to marchewka: gotowe\n  dla sąsiadów v:\n    dist[v] ← min(dist[v], dist[u] + w(v))",
+      "complexity": "O((V + E) log V) z kopcem binarnym",
+      "refs": "E. W. Dijkstra, „A note on two problems in connexion with graphs”, 1959"
+    },
+    "portals": {
+      "title": "Teleporty",
+      "goal": "Krok po trawie kosztuje 1, teleport — 0. Zdejmuj pola z deque we właściwej kolejności.",
+      "idea": "0-1 BFS na deque",
+      "short": "Gdy wagi to tylko 0 i 1, kopiec można zastąpić kolejką dwustronną: pole za teleport — na początek, pole za krok — na koniec. Z przodu zawsze jest pole o najmniejszej odległości.",
+      "proof": "Niezmiennik: odległości w deque nie maleją i różnią się najwyżej o 1. Zdjęliśmy z przodu u o odległości d; sąsiada przez teleport kładziemy na początek (d), przez krok — na koniec (d + 1), porządek zostaje zachowany. Z przodu jest więc zawsze pole, które wybrałby Dijkstra.",
+      "pseudo": "dist[start] ← 0; deque ← [start]\ndopóki deque niepusta:\n  u ← zdejmij z przodu\n  dla sąsiadów v z wagą w ∈ {0, 1}:\n    jeśli dist[u] + w < dist[v]:\n      dist[v] ← dist[u] + w\n      jeśli w = 0: na początek, inaczej: na koniec",
+      "complexity": "O(V + E) — bez kopca"
+    },
+    "astar": {
+      "title": "A*",
+      "goal": "Wybierz heurystykę i znajdź najkrótszą drogę do marchewki, zdejmując najwyżej 23 pola.",
+      "idea": "A*: dopuszczalność i spójność heurystyki",
+      "short": "A* zdejmuje pole o najmniejszym g + h: g — to, co już przebyte, h — oszacowanie reszty. Jeśli h nigdy nie przeszacowuje, droga wyjdzie najkrótsza. Im bliżej prawdy jest h, tym mniej zbędnych pól.",
+      "proof": "Manhattan jest dopuszczalny: krok kosztuje co najmniej 1 i zmniejsza go najwyżej o 1. Jest też spójny: h(u) ≤ w(u, v) + h(v), więc zdjęte pole jest już ostateczne. h = 0 też jest dopuszczalna, ale to Dijkstra — dziesiątki zbędnych pól. „3 × Manhattan” przeszacowuje i prowadzi przez bagno: droga 14 zamiast 12.",
+      "pseudo": "g[start] ← 0\ndopóki kolejka niepusta:\n  u ← pole o najmniejszym g[u] + h(u)\n  jeśli u to marchewka: gotowe\n  dla sąsiadów v:\n    g[v] ← min(g[v], g[u] + w(v))",
+      "complexity": "Od O(V + E) przy dokładnej h do O((V + E) log V) przy h = 0",
+      "refs": "P. Hart, N. Nilsson, B. Raphael, „A Formal Basis for the Heuristic Determination of Minimum Cost Paths”, 1968"
+    }
+  }
+}

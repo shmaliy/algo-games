@@ -1,0 +1,127 @@
+{
+  "unit": {
+    "one": "ważenie",
+    "few": "ważenia",
+    "many": "ważeń",
+    "other": "ważenia"
+  },
+  "item": "Woreczek",
+  "kg": "kg",
+  "letters": "ABCDEFGH",
+  "labels": {
+    "scene": "Waga",
+    "items": "Woreczki",
+    "answer": "Odpowiedź",
+    "order": "lżejszy → cięższy",
+    "max": "maks",
+    "min": "min",
+    "art": "Waga z woreczkami"
+  },
+  "stage": {
+    "put": "Połóż na wadze dwa woreczki",
+    "second": "Teraz wybierz drugi woreczek",
+    "result": "{a} jest cięższy niż {b}",
+    "answerSort": "Klikaj od najlżejszego do najcięższego: {k} z {n}",
+    "answerMax": "Który woreczek jest najcięższy?",
+    "answerMaxmin1": "Który woreczek jest najcięższy?",
+    "answerMaxmin2": "A który najlżejszy?",
+    "answerSecond": "Który woreczek jest drugi pod względem wagi?",
+    "answerMedian": "Który woreczek jest środkowy pod względem wagi?",
+    "ready": "Gotowe — sprawdzaj",
+    "right": "Dobrze! Oto prawdziwe wagi",
+    "counter": "Wagi mogły być też takie"
+  },
+  "actions": {
+    "answer": "Znam odpowiedź",
+    "check": "Sprawdź",
+    "more": "Jeszcze poważę",
+    "back": "Wróć do ważenia"
+  },
+  "adversaryNote": "Waga jest przebiegła: ciężary nie są ustalone z góry, tylko dobierane w trakcie gry tak, żeby było ci trudniej. Szczęście nie pomoże — odpowiedź trzeba udowodnić ważeniami.",
+  "log": "Dziennik ważeń",
+  "logEmpty": "Na razie pusto",
+  "known": "Co już wiadomo",
+  "variants": "Możliwych kolejności",
+  "answers": "Możliwych odpowiedzi",
+  "verdict": {
+    "wrong": "Ważenia jeszcze nie dowodzą tej odpowiedzi. Pod woreczkami są wagi zgodne ze wszystkimi ważeniami, ale odpowiedź przy nich jest inna.",
+    "wrongFixed": "Spójrz na prawdziwe wagi: odpowiedź przy nich jest inna.",
+    "lucky": "Odpowiedź jest dobra, ale ważenia jej nie dowodzą — udało się. Za zgadniętą odpowiedź jest jedna gwiazdka.",
+    "perfect": "Odpowiedź udowodniona. Ważeń: {k} — szybciej się nie da.",
+    "over": "Odpowiedź udowodniona, ale ważeń: {k}. Można zmieścić się w {opt}."
+  },
+  "voice": {
+    "start": "Połóż na wadze dwa woreczki. Który jest cięższy?",
+    "answer": "Teraz ustaw woreczki po kolei: od lekkiego do ciężkiego.",
+    "answerMax": "Pokaż najcięższy woreczek.",
+    "win": "Hura! Udało się!",
+    "wrong": "Zobacz, jakie są naprawdę. Spróbujemy jeszcze raz?"
+  },
+  "refs": "D. Knuth, „Sztuka programowania”, t. 3, § 5.3.1 „Sortowanie z minimalną liczbą porównań”",
+  "levels": {
+    "sort3": {
+      "title": "Trzy woreczki",
+      "goal": "Ułóż woreczki od najlżejszego do najcięższego.",
+      "idea": "Sortowanie przez porównania",
+      "short": "Każde ważenie odpowiada na jedno pytanie: który cięższy? Każde sortowanie działa tak samo — porównuje pary.",
+      "proof": "Trzy woreczki można ułożyć na 3! = 6 sposobów. Jedno ważenie dzieli warianty na dwie części, a 2² = 4 < 6, więc dwa ważenia w najgorszym przypadku nie wystarczą, a trzy tak.",
+      "pseudo": "porównaj(A, B); porównaj(B, C)\njeśli kolejność nadal niejasna: porównaj(A, C)",
+      "complexity": "⌈log₂ n!⌉ porównań w najgorszym przypadku; dla n = 3 to 3"
+    },
+    "max5": {
+      "title": "Najcięższy",
+      "goal": "Znajdź najcięższy woreczek spośród pięciu.",
+      "idea": "Szukanie maksimum",
+      "short": "Zostawiaj zwycięzcę na wadze i porównuj go z następnym. Każde ważenie eliminuje jednego kandydata, więc dla n woreczków potrzeba n − 1.",
+      "proof": "Mniej się nie da: każdy woreczek oprócz najcięższego musi choć raz przegrać, a jedno ważenie daje dokładnie jednego przegranego. Zatem ważeń jest co najmniej n − 1 = 4.",
+      "pseudo": "najlepszy ← 1\ndla i od 2 do n:\n    jeśli waga[i] > waga[najlepszy]: najlepszy ← i\nzwróć najlepszy",
+      "complexity": "n − 1 porównań, Θ(n)"
+    },
+    "sort4": {
+      "title": "Cztery po kolei",
+      "goal": "Ustaw cztery woreczki według wagi.",
+      "idea": "Dolne ograniczenie sortowania i wstawianie binarne",
+      "short": "Kolejności jest 4! = 24. Ważenie w najlepszym razie dzieli warianty na pół, a 2⁴ = 16 < 24 — cztery ważenia to za mało. Pięć wystarczy.",
+      "proof": "Waga-przeciwnik wybiera odpowiedź tak, by zostało więcej wariantów. Po k ważeniach zostaje co najmniej 24 / 2ᵏ kolejności, a odpowiedź jest znana dopiero, gdy została jedna. Stąd k ≥ ⌈log₂ 24⌉ = 5. Pięć daje strategia: zważ dwie pary, porównaj zwycięzców i binarnie wstaw pozostały woreczek do łańcucha dwóch.",
+      "pseudo": "uporządkuj pary (a < b), (c < d)       // 2\njeśli b < d: zamień pary              // 3 → c < d < b, a < b\nwstaw a do łańcucha c < d             // 2, wyszukiwanie binarne",
+      "complexity": "⌈log₂ n!⌉ ≈ n·log₂ n − 1,44·n porównań"
+    },
+    "maxmin6": {
+      "title": "Mistrz i maruder",
+      "goal": "Znajdź najcięższy i najlżejszy woreczek spośród sześciu.",
+      "idea": "Maksimum i minimum jednocześnie",
+      "short": "Osobno wyszłoby 5 + 4 = 9. Sztuczka: zważ trzy pary, zwycięzców porównaj między sobą dla maksimum, przegranych — dla minimum.",
+      "proof": "Kandydat na maksimum to ten, kto ani razu nie przegrał, na minimum — ten, kto ani razu nie wygrał. Na początku każdy woreczek ma obie etykiety, razem 2n, na końcu mają zostać 2. Ważenie dwóch jeszcze nieruszanych woreczków zdejmuje dwie etykiety, każde inne przy sprytnym przeciwniku — jedną. Nieruszanych par jest najwyżej n/2, stąd ⌈3n/2⌉ − 2 = 7.",
+      "pseudo": "podziel na pary i zważ każdą              // n/2\nmaks ← maksimum wśród zwycięzców         // n/2 − 1\nmin ← minimum wśród przegranych           // n/2 − 1",
+      "complexity": "⌈3n/2⌉ − 2 porównań"
+    },
+    "second8": {
+      "title": "Srebrny medalista",
+      "goal": "Znajdź drugi pod względem wagi woreczek spośród ośmiu.",
+      "idea": "Turniej pucharowy",
+      "short": "Turniej pucharowy wyłania mistrza w 7 ważeniach. Drugi pod względem wagi przegrał tylko z mistrzem — szukaj go wśród tych, których mistrz pokonał sam.",
+      "proof": "Przeciwnik daje każdemu woreczkowi punkty: zwycięzca zabiera punkty przegranego, a wygrywa ten, kto ma ich więcej. Wtedy punkty mistrza po jednym zwycięstwie rosną najwyżej dwukrotnie, więc żeby zebrać wszystkie 8, musi osobiście pokonać co najmniej ⌈log₂ 8⌉ = 3 woreczki. Wszystkie oprócz drugiego muszą przegrać jeszcze z kimś: (n − 1) + (⌈log₂ n⌉ − 1) = 9.",
+      "pseudo": "turniej pucharowy → mistrz                // n − 1\nkandydaci ← kogo mistrz pokonał sam       // ⌈log₂ n⌉\ndrugi ← maksimum wśród kandydatów         // ⌈log₂ n⌉ − 1",
+      "complexity": "n + ⌈log₂ n⌉ − 2 porównań (Kislicyn, 1964)"
+    },
+    "sort5": {
+      "title": "Pięć w siedmiu",
+      "goal": "Posortuj pięć woreczków. To klasyka z Knutha.",
+      "idea": "Sortowanie Forda–Johnsona",
+      "short": "5! = 120 kolejności, a 2⁶ = 64 < 120, więc mniej niż siedem ważeń się nie da. Siedem daje sortowanie przez wstawianie ze scalaniem.",
+      "proof": "Przeciwnik zostawia większą połowę wariantów, więc sześć ważeń nie wystarczy przy żadnej strategii: 120 / 2⁶ > 1. Siedem osiąga się tak: dwie pary (2), ich zwycięzcy (1) — powstaje łańcuch trzech i „ogon”; piąty woreczek binarnie do łańcucha trzech (2); młodszy z drugiej pary — do części łańcucha poniżej swojego starszego, gdzie są najwyżej trzy elementy (2).",
+      "pseudo": "uporządkuj pary (a < b), (c < d)          // 2\njeśli b < d: zamień pary                 // 3 → c < d < b, a < b\nwstaw e do łańcucha c < d < b            // 2\nwstaw a do części łańcucha poniżej b     // 2",
+      "complexity": "Ford–Johnson zużywa dokładnie ⌈log₂ n!⌉ porównań dla n ≤ 11"
+    },
+    "median5": {
+      "title": "Środkowy z pięciu",
+      "goal": "Znajdź woreczek środkowy pod względem wagi: dwa są od niego lżejsze, dwa cięższe.",
+      "idea": "Wybór k-tego elementu",
+      "short": "Pełne sortowanie zużyłoby 7 ważeń, ale nie trzeba znać kolejności wszystkich. Odrzucaj woreczek, nad którym są już trzy cięższe: na pewno nie jest środkowy.",
+      "proof": "Mediana jest udowodniona dopiero, gdy o każdym z pozostałych czterech wiadomo, czy jest od niej lżejszy, czy cięższy. Dolne ograniczenie 6 silnik sprawdza pełnym przeszukiwaniem: spośród wszystkich stanów wiedzy, jakie dają ważenia, żadna strategia nie dowodzi mediany w 5 ważeniach przeciw sprytnemu przeciwnikowi.",
+      "pseudo": "uporządkuj pary (a < b), (c < d)         // 2\njeśli c < a: zamień pary                // 3 → nad a trzy, odrzuć a\na ← e; uporządkuj (a < b)                // 4\njeśli c < a: zamień pary                // 5 → znów odrzuć a\nmediana ← min(b, c)                      // 6",
+      "complexity": "6 porównań; w ogólnym przypadku k-ty element znajduje się w O(n) — algorytm „mediana median”",
+      "refs": "D. Knuth, „Sztuka programowania”, t. 3, § 5.3.3 „Wybór k-tego elementu”"
+    }
+  }
+}

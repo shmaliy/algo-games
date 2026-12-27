@@ -1,0 +1,197 @@
+{
+  "unit": {
+    "one": "step",
+    "few": "steps",
+    "many": "steps",
+    "other": "steps"
+  },
+  "art": "A row of doors with a prize behind one",
+  "door": "Door",
+  "card": "Card",
+  "labels": {
+    "scene": "Board",
+    "doors": "Doors",
+    "numbers": "Numbers from 1 to 100",
+    "cards": "Cards",
+    "parcels": "Parcels",
+    "path": "Path",
+    "days": "Days",
+    "capacity": "Capacity",
+    "left": "Options left",
+    "clean": "No lie",
+    "oneLie": "One lie",
+    "selected": "Selected"
+  },
+  "stage": {
+    "toy": "Open any door",
+    "toyLess": "Empty. The toy is further left",
+    "toyMore": "Empty. The toy is further right",
+    "toyHit": "Found it!",
+    "number": "I’m thinking of a number from 1 to 100. Tap a number to ask",
+    "numberLess": "My number is less than {v}",
+    "numberMore": "My number is greater than {v}",
+    "numberHit": "Yes, it’s {v}!",
+    "first": "Find the first card showing at least {x}",
+    "firstBelow": "Card {i}: {v} — less than {x}",
+    "firstAbove": "Card {i}: {v} — at least {x}",
+    "firstAnswer": "Which card is the first with at least {x}?",
+    "ship": "Parcels load in order, {d} days available. Find the least capacity",
+    "shipFits": "Capacity {c}: {k} days — in time",
+    "shipLate": "Capacity {c}: {k} days — too slow",
+    "shipHeavy": "Capacity {c}: the heaviest parcel doesn’t fit",
+    "shipAnswer": "Pick a capacity and press “This is the minimum”",
+    "peak": "The path goes up, then down. Tap between doors to see the slope",
+    "peakUp": "After door {i} — uphill",
+    "peakDown": "After door {i} — downhill",
+    "peakAnswer": "Which door is on the summit?",
+    "liar": "Pick numbers and ask: “Is your number one of these?” One reply may be a lie",
+    "liarYes": "“Yes, one of these {k}”",
+    "liarNo": "“No, not one of these {k}”",
+    "liarAnswer": "Which number is it?",
+    "right": "Right",
+    "counter": "Here is an option the replies didn’t rule out"
+  },
+  "actions": {
+    "answer": "I know the answer",
+    "more": "Keep searching",
+    "back": "Back to searching",
+    "none": "There is none",
+    "try": "Check",
+    "minimum": "This is the minimum",
+    "ask": "Ask",
+    "clear": "Clear",
+    "invert": "Invert"
+  },
+  "truth": {
+    "first": "The first match is card {p}",
+    "firstNone": "No card matches",
+    "ship": "The least capacity is {c}",
+    "peak": "The summit is door {p}",
+    "liar": "The number was {v}",
+    "number": "The number was {v}"
+  },
+  "adversaryNote": "The host is sly: the prize isn’t hidden in advance, it “moves” to wherever more options remain. You can’t guess early — the answer has to be proven.",
+  "verdict": {
+    "wrong": "The replies didn’t prove that yet. Here is another option that fits them too.",
+    "wrongFixed": "Wrong.",
+    "lucky": "A lucky guess: the checks didn’t prove it yet.",
+    "perfect": "Found in {k} {unit}. It can’t be done faster.",
+    "over": "Found in {k} {unit}. It can be done in {opt}."
+  },
+  "log": "Log",
+  "logEmpty": "Nothing yet",
+  "logFmt": {
+    "less": "{v}: less",
+    "more": "{v}: greater",
+    "hit": "{v}: yes",
+    "below": "#{i} = {v} < {x}",
+    "above": "#{i} = {v} ≥ {x}",
+    "fits": "{c} → {k} days ✓",
+    "late": "{c} → {k} days ✗",
+    "heavy": "{c} → doesn’t fit",
+    "up": "{i}→{j} ↗",
+    "down": "{i}→{j} ↘",
+    "yes": "{k} numbers: yes",
+    "no": "{k} numbers: no"
+  },
+  "voice": {
+    "start": "Where is the toy hiding? Open a door!",
+    "less": "It’s empty. Look further left!",
+    "more": "It’s empty. Look further right!",
+    "win": "You found it! Well done!"
+  },
+  "refs": "D. Knuth, The Art of Computer Programming, vol. 3, § 6.2.1 “Searching an Ordered Table”",
+  "levels": {
+    "toy8": {
+      "unit": {
+        "one": "door",
+        "few": "doors",
+        "many": "doors",
+        "other": "doors"
+      },
+      "title": "Where is the toy?",
+      "goal": "Find the toy behind one of eight doors.",
+      "idea": "Cut away half",
+      "short": "Every empty door tells you which side the toy is on. Open the middle door — and half the doors are out at once.",
+      "proof": "Of eight doors, after the middle one at most four remain, then two, then one. So four openings are always enough.",
+      "pseudo": "until the toy is found:\n  open the middle of the remaining doors\n  drop the doors on the other side",
+      "complexity": "⌊log₂ n⌋ + 1 openings; for 8 doors that is 4"
+    },
+    "number100": {
+      "unit": {
+        "one": "question",
+        "few": "questions",
+        "many": "questions",
+        "other": "questions"
+      },
+      "title": "Guess the number",
+      "goal": "Guess a number from 1 to 100 in seven questions.",
+      "idea": "Binary search",
+      "short": "Name the middle of what’s left. After each reply half the options are gone: 100, 50, 25, 12, 6, 3, 1.",
+      "proof": "The adversary host picks the reply that leaves more numbers and says “yes” only when one number is left. After k questions at least 100 / 2ᵏ numbers remain; 2⁶ = 64 < 100, so six questions are not enough. Seven are: 2⁷ = 128 ≥ 100.",
+      "pseudo": "lo ← 1; hi ← 100\nwhile lo ≤ hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  reply ← ask(mid)\n  if “yes”: return mid\n  if “less”: hi ← mid − 1\n  else: lo ← mid + 1",
+      "complexity": "⌊log₂ n⌋ + 1 questions, O(log n)"
+    },
+    "first15": {
+      "unit": {
+        "one": "card",
+        "few": "cards",
+        "many": "cards",
+        "other": "cards"
+      },
+      "title": "First at least",
+      "goal": "The cards are in increasing order with repeats. Find the first one showing at least the given number.",
+      "idea": "lower_bound: search for the boundary, not the number",
+      "short": "Left of the boundary everything is smaller, right of it nothing is. Turn the middle card and you know which side the boundary is on. Repeats don’t matter.",
+      "proof": "The boundary can be in 16 places: before any of the 15 cards or after them all. A card at best halves the places; 2³ = 8 < 16, so three cards are not enough and four are.",
+      "pseudo": "lo ← 0; hi ← n            // boundary in [lo, hi]\nwhile lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  if a[mid] < x: lo ← mid + 1\n  else: hi ← mid\nreturn lo                  // n means none",
+      "complexity": "⌈log₂(n + 1)⌉ comparisons, O(log n)"
+    },
+    "ship10": {
+      "unit": {
+        "one": "check",
+        "few": "checks",
+        "many": "checks",
+        "other": "checks"
+      },
+      "title": "The truck",
+      "goal": "Ship ten parcels in order within four days. Find the least capacity.",
+      "idea": "Binary search on the answer",
+      "short": "The bigger the truck, the fewer days it needs: the test “in time?” is monotone. So the answer can be halved between the heaviest parcel and the total weight.",
+      "proof": "The answer lies between 10 (the heaviest parcel) and 55 (everything in one day) — 46 options. A check halves them; 2⁵ = 32 < 46, so five checks may not be enough, and six always are.",
+      "pseudo": "lo ← max(w); hi ← sum(w)\nwhile lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  if days(mid) ≤ D: hi ← mid\n  else: lo ← mid + 1\nreturn lo",
+      "complexity": "O(n · log(sum − max)): each check walks through all parcels"
+    },
+    "peak12": {
+      "unit": {
+        "one": "check",
+        "few": "checks",
+        "many": "checks",
+        "other": "checks"
+      },
+      "title": "The summit",
+      "goal": "A path of twelve doors first climbs, then descends. Find the door on the summit.",
+      "idea": "Binary search without sorting",
+      "short": "The array isn’t sorted, but the slope points the way: uphill after a door means the summit is further right, downhill means here or to the left.",
+      "proof": "Any of the 12 doors can be the summit. A slope check splits them in two, the adversary keeps the larger part. 2³ = 8 < 12 — three checks are not enough, four are.",
+      "pseudo": "lo ← 0; hi ← n − 1\nwhile lo < hi:\n  mid ← ⌊(lo + hi) / 2⌋\n  if a[mid] < a[mid + 1]: lo ← mid + 1\n  else: hi ← mid\nreturn lo",
+      "complexity": "⌈log₂ n⌉ neighbour comparisons, O(log n)"
+    },
+    "liar100": {
+      "unit": {
+        "one": "question",
+        "few": "questions",
+        "many": "questions",
+        "other": "questions"
+      },
+      "title": "The host lies",
+      "goal": "Guess a number from 1 to 100 in eleven questions. One reply may be a lie.",
+      "idea": "Ulam’s game and Berlekamp’s bound",
+      "short": "A number contradicted by one reply is still alive; by two, it’s out. Count the volume: a live number with no lie weighs q + 1, with one lie 1, where q is the questions left. Halve the volume.",
+      "proof": "The volume before a question equals the volumes after “yes” and after “no” combined, and the adversary keeps the larger. At the end the volume is at most 1, so at the start you need 100 · (q + 1) ≤ 2^q. For q = 10 that is 1100 > 1024 — ten questions are not enough; for q = 11 it is 1200 ≤ 2048, and eleven suffice (Pelc, 1987).",
+      "pseudo": "while more than one number is alive:\n  q ← questions left − 1\n  S ← numbers that halve the volume\n  reply ← ask(“is it in S?”)\n  +1 lie for numbers the reply contradicts\n  drop numbers with two false replies",
+      "complexity": "≈ log₂ n + log₂ log₂ n questions with one lie",
+      "refs": "E. Berlekamp, “Block coding with noiseless feedback”, 1964; A. Pelc, “Solution of Ulam’s problem on searching with a lie”, 1987"
+    }
+  }
+}

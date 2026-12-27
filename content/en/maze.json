@@ -1,0 +1,164 @@
+{
+  "unit": {
+    "one": "cell",
+    "few": "cells",
+    "many": "cells",
+    "other": "cells"
+  },
+  "steps": {
+    "one": "step",
+    "few": "steps",
+    "many": "steps",
+    "other": "steps"
+  },
+  "stepsAt": {
+    "one": "step",
+    "few": "steps",
+    "many": "steps",
+    "other": "steps"
+  },
+  "art": "A grid of cells, a hare and a carrot",
+  "hare": "Hare",
+  "carrot": "Carrot",
+  "kinds": {
+    "grass": "grass",
+    "swamp": "swamp",
+    "wall": "wall",
+    "portal": "teleport",
+    "fog": "fog"
+  },
+  "labels": {
+    "scene": "Board",
+    "legend": "Cells",
+    "grass": "Grass · 1",
+    "swamp": "Swamp · 5",
+    "wall": "Wall",
+    "portal": "Teleport · 0",
+    "fog": "Fog",
+    "queue": "Queue",
+    "deque": "Deque",
+    "empty": "Empty",
+    "taken": "Taken",
+    "waiting": "Queued",
+    "opened": "Opened",
+    "painted": "Painted",
+    "mistakes": "Mistakes",
+    "heuristic": "Heuristic",
+    "dist": "distance"
+  },
+  "stage": {
+    "walk": "Lead the hare to the carrot: tap the cells next to it",
+    "walkWin": "Carrot!",
+    "wave": "Paint every cell {n} {w} from the hare",
+    "waveMiss": "Cell {c} is not {n} {w} from the hare",
+    "waveDone": "The carrot is {n} {w} from the hare",
+    "fog": "Open cells next to opened ones until you find the shortest path to the carrot",
+    "fogLonger": "There is a path to the carrot in {k} {w}. Is there no shorter one?",
+    "fogDone": "Shortest path: {k} {w}",
+    "queue": "Take the cell with the least distance from the queue",
+    "deque": "Teleports are free. Take the cell with the least distance from the deque",
+    "heur": "Choose a heuristic — an estimate of the distance to the carrot",
+    "astar": "Take the cell with the least g + h",
+    "took": "Took {c}: distance {d}",
+    "offQueue": "Not that one: the queue has a cell at distance {d}",
+    "offAstar": "Not that one: there is a cell with g + h = {f}",
+    "done": "Carrot taken: the path costs {d}"
+  },
+  "heurs": {
+    "zero": {
+      "name": "h = 0",
+      "note": "Tells nothing — this is Dijkstra"
+    },
+    "euclid": {
+      "name": "Straight line",
+      "note": "Distance with a ruler"
+    },
+    "manhattan": {
+      "name": "Manhattan",
+      "note": "Steps across plus steps down"
+    },
+    "greedy": {
+      "name": "3 × Manhattan",
+      "note": "Pulls hard towards the carrot"
+    }
+  },
+  "actions": {
+    "reheur": "Choose another heuristic"
+  },
+  "verdict": {
+    "perfect": "Done in {k} {unit}. It can’t be done better.",
+    "over": "Done in {k} {unit}. It can be done in {opt}.",
+    "wrongPath": "The path costs {c}, the shortest costs {b}. The heuristic overestimated the rest, and A* trusted it too early."
+  },
+  "outOfMoves": "Out of moves: undo a move or start over.",
+  "voice": {
+    "start": "Help the hare get to the carrot!",
+    "win": "Hooray! A carrot!"
+  },
+  "refs": "T. Cormen et al., “Introduction to Algorithms”, 3rd ed., ch. 22 “Elementary Graph Algorithms” and ch. 24 “Single-Source Shortest Paths”",
+  "levels": {
+    "carrot": {
+      "unit": {
+        "one": "step",
+        "few": "steps",
+        "many": "steps",
+        "other": "steps"
+      },
+      "title": "The hare and the carrot",
+      "goal": "Lead the hare to the carrot.",
+      "idea": "A path exists — it can be found",
+      "short": "Keep going while you can. Hit a dead end — go back to the last fork and try another way. That walks the whole maze, and the carrot is sure to turn up.",
+      "proof": "From a cell you can only reach its neighbours. Visit every cell you can reach, and the carrot is among them — if there is a path to it at all. The shortest path here is 9 steps.",
+      "pseudo": "walk(cell):\n  if cell is the carrot: done\n  mark cell\n  for each unmarked neighbour:\n    walk(neighbour)",
+      "complexity": "O(V + E): every cell and every passage once"
+    },
+    "wave": {
+      "title": "The wave",
+      "goal": "Paint cells in order: first 1 step from the hare, then 2, 3… — until the wave reaches the carrot. No mistakes.",
+      "idea": "Breadth-first search (BFS)",
+      "short": "Cells k + 1 steps away are the unpainted neighbours of cells k steps away. The wave spreads in layers, and the layer with the carrot is the length of the shortest path.",
+      "proof": "Take a cell k + 1 steps away. Its neighbour on a shortest path is one step closer — it is in layer k and was painted earlier. So every cell gets its number as soon as a shortest path to it is known. Fewer than 15 paints is impossible: 14 cells are closer than the carrot, plus the carrot.",
+      "pseudo": "dist[start] ← 0; queue ← [start]\nwhile the queue is not empty:\n  u ← take from the front\n  for neighbours v of u:\n    if dist[v] is unset:\n      dist[v] ← dist[u] + 1\n      put v at the back",
+      "complexity": "O(V + E)",
+      "refs": "E. F. Moore, “The shortest path through a maze”, 1959"
+    },
+    "fog": {
+      "title": "Fog",
+      "goal": "Find the shortest path to the carrot, opening at most 24 cells.",
+      "idea": "BFS versus DFS",
+      "short": "Depth-first search runs down one corridor to the end and may find a long path first. Breadth-first search opens cells by distance, so the first path it finds to the carrot is the shortest.",
+      "proof": "Until every cell closer than the carrot is open you can’t be sure: any unopened cell may be a shortcut. BFS opens exactly those — 22 here — and the carrot, 23 in all. If the carrot comes last among equally distant cells, 24.",
+      "pseudo": "queue ← [start]; open start\nwhile the queue is not empty:\n  u ← take from the front\n  if u is the carrot: done\n  for neighbours v of u:\n    if v is not open:\n      open v; put v at the back",
+      "complexity": "O(V + E); DFS has the same bound but no shortest-path guarantee"
+    },
+    "swamp": {
+      "title": "The swamp",
+      "goal": "Grass costs 1, swamp 5. Take cells from the queue in the order Dijkstra’s algorithm takes them.",
+      "idea": "Dijkstra’s algorithm",
+      "short": "Always take the queued cell with the least distance. Its distance is already final: a detour through other cells can’t be shorter, since weights are non-negative.",
+      "proof": "Say cell u is taken at distance d. Any other path to u leaves the taken cells through a queued cell at distance at least d and then only adds non-negative weights. So d is the shortest. When distances tie, any of the nearest cells will do.",
+      "pseudo": "dist[start] ← 0\nwhile the queue is not empty:\n  u ← the cell with the least dist\n  if u is the carrot: done\n  for neighbours v:\n    dist[v] ← min(dist[v], dist[u] + w(v))",
+      "complexity": "O((V + E) log V) with a binary heap",
+      "refs": "E. W. Dijkstra, “A note on two problems in connexion with graphs”, 1959"
+    },
+    "portals": {
+      "title": "Teleports",
+      "goal": "A step on grass costs 1, a teleport 0. Take cells from the deque in the right order.",
+      "idea": "0-1 BFS with a deque",
+      "short": "When weights are only 0 and 1, a deque replaces the heap: a cell reached by teleport goes to the front, a cell reached by a step goes to the back. The front always holds the least distance.",
+      "proof": "Invariant: distances in the deque never decrease and differ by at most 1. Take u at distance d from the front; a neighbour via teleport goes to the front (d), via a step to the back (d + 1), and the order holds. So the front is always the cell Dijkstra would take.",
+      "pseudo": "dist[start] ← 0; deque ← [start]\nwhile the deque is not empty:\n  u ← pop the front\n  for neighbours v with weight w ∈ {0, 1}:\n    if dist[u] + w < dist[v]:\n      dist[v] ← dist[u] + w\n      if w = 0: push front, else: push back",
+      "complexity": "O(V + E) — no heap"
+    },
+    "astar": {
+      "title": "A*",
+      "goal": "Choose a heuristic and find the shortest path to the carrot, taking at most 23 cells.",
+      "idea": "A*: admissible and consistent heuristics",
+      "short": "A* takes the cell with the least g + h: g is the distance walked, h estimates the rest. If h never overestimates, the path is the shortest. The closer h is to the truth, the fewer cells are wasted.",
+      "proof": "Manhattan is admissible: a step costs at least 1 and lowers it by at most 1. It is also consistent: h(u) ≤ w(u, v) + h(v), so a taken cell is final. h = 0 is admissible too, but it is Dijkstra — dozens of extra cells. “3 × Manhattan” overestimates and leads through the swamp: a path of 14 instead of 12.",
+      "pseudo": "g[start] ← 0\nwhile the queue is not empty:\n  u ← the cell with the least g[u] + h(u)\n  if u is the carrot: done\n  for neighbours v:\n    g[v] ← min(g[v], g[u] + w(v))",
+      "complexity": "From O(V + E) with an exact h to O((V + E) log V) with h = 0",
+      "refs": "P. Hart, N. Nilsson, B. Raphael, “A Formal Basis for the Heuristic Determination of Minimum Cost Paths”, 1968"
+    }
+  }
+}
